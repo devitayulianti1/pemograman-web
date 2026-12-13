@@ -13,7 +13,12 @@
         <option>Teknik Komputer</option>
       </select></p>
     <p>Angkatan : <input type="number" name="angkatan"
-        min="2000" max="2099" required></p>
+        min="2000" max="2099" required>
+      </p>
+    <p>Email : <input type="email" name="email" maxlength="50" required>
+      </p>
+    <p>Tanggal Lahir : <input type="date" name="tanggal_lahir" required>
+</p>
     <button type="submit">Simpan</button>
   </form>
   <p><a href="tampil.php">Lihat data mahasiswa</a></p>

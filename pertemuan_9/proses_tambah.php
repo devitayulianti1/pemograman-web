@@ -7,14 +7,20 @@ $nim = trim($_POST["nim"]);
 $nama = trim($_POST["nama"]);
 $jurusan = trim($_POST["jurusan"]);
 $angkatan = trim($_POST["angkatan"]);
+$email = trim($_POST["email"]);
+$tanggal_lahir = trim($_POST["tanggal_lahir"]);
 
-if ($nim == "" || $nama == "" || $jurusan == "" || $angkatan == 0) {
+if (!ctype_digit($nim)) {
+    die("NIM hanya boleh berisi angka! <a href='form_tambah.php'>Kembali</a>");
+}
+
+if ($nim == "" || $nama == "" || $jurusan == "" || $angkatan == 0 || $email == "" || $tanggal_lahir == "") {
     die("Semua kolom wajib diisi. <a href='form_tambah.php'>Kembali</a>");
 }
-$sql = "INSERT INTO mahasiswa (nim, nama, jurusan, angkatan)
-    VALUES (?, ?, ?, ?)";
+$sql = "INSERT INTO mahasiswa (nim, nama, jurusan, angkatan, email, tanggal_lahir)
+    VALUES (?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($koneksi, $sql);
-mysqli_stmt_bind_param($stmt, "sssi", $nim, $nama, $jurusan, $angkatan);
+mysqli_stmt_bind_param($stmt, "sssiss", $nim, $nama, $jurusan, $angkatan, $email, $tanggal_lahir);
 
 try {
     mysqli_stmt_execute($stmt);
