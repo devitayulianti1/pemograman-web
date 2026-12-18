@@ -26,7 +26,7 @@ $daftar = ["Informatika","Sistem Informasi","Teknik Komputer"];
                 echo "<option $sel>$j</option>";
             } ?>
             </select></p>
-        <p>Angkatan: <input type="number" name="angkatan" min="2000" max="2099" </p>
+        <p>Angkatan: <input type="number" name="angkatan" min="2000" max="2099" required value="<?php echo htmlspecialchars($data["angkatan"]); ?>"></p>
         <p>Email: <input type="email" name="email" maxlength="50" required value="<?php echo htmlspecialchars($data["email"]); ?>"></p>
         <p>Tanggal Lahir: <input type="date" name="tanggal_lahir" required value="<?php echo $data["tanggal_lahir"]; ?>"></p>
         <button type="submit">Simpan Perubahan</button>
